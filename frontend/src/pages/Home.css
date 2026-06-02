@@ -1,0 +1,231 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Full Viewport Hero Cover */
+.hero-section {
+  width: 100%;
+  min-height: 100vh;
+  background-image: url('/image_e1e289.jpg'), url('/school_book.png'); /* Fallback chain */
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* Absolute Positioning over the open book */
+.book-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: none;
+}
+
+.book-pages-container {
+  display: flex;
+  width: 65vw; /* Strict fit within typical open book drawing boundaries */
+  max-width: 1000px;
+  height: 45vh; 
+  margin-top: -2vh; /* Adjust vertical placement to align with book pages */
+  background: none;
+}
+
+.left-page-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2vw;
+  text-align: center;
+  padding-right: 6vw; /* Protect spine */
+  background: none;
+}
+
+.right-page-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2vw;
+  text-align: center;
+  padding-left: 6vw;
+  background: none;
+}
+
+/* Fluid Responsive Typography with clamp() */
+.welcome-heading {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(2rem, 3.5vw, 4rem); 
+  color: #990000; /* Elegant deep red/crimson */
+  font-weight: 700;
+  font-style: italic;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9), 0 0 10px rgba(255, 255, 255, 0.5);
+  max-width: 100%;
+  background: none;
+}
+
+.school-heading-btn {
+  font-family: 'Georgia', 'Times New Roman', serif; /* Crisp premium serif */
+  font-size: clamp(1.2rem, 2.2vw, 2.5rem); 
+  color: #002244; /* Crisp premium dark blue */
+  margin-bottom: 1.5vh;
+  font-weight: 800;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.5);
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  background: none;
+  max-width: 100%;
+}
+
+.school-heading-btn:hover {
+  color: #b45309; 
+  transform: scale(1.05) translateY(-3px);
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.15), 0 0 15px rgba(255, 255, 255, 0.9);
+}
+
+.school-heading-btn:active {
+  transform: scale(0.98);
+}
+
+.admissions-subheading {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.7rem, 0.9vw, 1rem); 
+  color: #065f46; 
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.9);
+  max-width: 100%;
+  background: none;
+  text-align: center;
+}
+
+/* Quick Links Grid Section */
+.quick-links-section {
+  padding: 80px 5%;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 50vh;
+}
+
+.section-heading {
+  font-size: 2.5rem;
+  color: #0f172a;
+  margin-bottom: 50px;
+  font-family: 'Georgia', serif;
+  position: relative;
+  font-weight: 700;
+}
+
+.section-heading::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background-color: #3b82f6;
+  border-radius: 2px;
+}
+
+.quick-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.quick-link-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  padding: 40px 20px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #334155;
+}
+
+.quick-link-btn:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.1);
+  border-color: #3b82f6;
+  color: #1d4ed8;
+}
+
+.quick-link-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: #3b82f6;
+  transition: color 0.3s ease;
+}
+
+.quick-link-btn:hover .quick-link-icon {
+  color: #1d4ed8;
+}
+
+.quick-link-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Animations */
+.fade-in {
+  animation: slowFadeIn 1.5s ease-in-out forwards;
+}
+
+@keyframes slowFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media screen and (max-width: 768px) {
+  /* Complete removal of the separate blocks. Explicitly setting background to none. */
+  .book-overlay, .book-pages-container {
+    background: none !important;
+  }
+  
+  .book-pages-container {
+    flex-direction: column;
+    height: auto;
+    width: 85vw;
+    margin-top: 0;
+    gap: 20px;
+  }
+  
+  .left-page-text, .right-page-text {
+    padding: 10px;
+    background: none !important; /* No white block allowed */
+    border-radius: 0;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .quick-links-section {
+    padding: 60px 5%;
+  }
+  .quick-link-btn {
+    padding: 30px 15px;
+  }
+}
